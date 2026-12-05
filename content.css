@@ -1,0 +1,15 @@
+[data-freebird-compose] {
+  background-color: #1da1f2 !important;
+  color: #fff !important;
+  fill: currentColor;
+}
+
+[data-freebird-compose] :is(div, span, svg) {
+  color: #fff !important;
+}
+
+[data-freebird-compose][data-testid="SideNav_NewTweet_Button"] svg:not([fill="none"]),
+[data-freebird-compose] svg[fill]:not([fill="none"]),
+[data-freebird-compose] svg [fill]:not([fill="none"]) {
+  fill: currentColor !important;
+}

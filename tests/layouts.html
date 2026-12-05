@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Open this file in Chrome to run both layouts against the extension's script and stylesheet. -->
+<meta charset="utf-8">
+<title>My X profile / X</title>
+<link id="favicon" rel="shortcut icon" href="data:,">
+<link rel="stylesheet" href="../content.css">
+<pre id="results" data-status="running">Running Freebird layout checks…</pre>
+<main id="fixture">
+  <svg><path id="logo" d="M21.742 21.75l-7.563-11.179 7.056-8.321h-2.456l-5.691 6.714-4.54-6.714H2.359l7.29 10.776L2.25 21.75h2.456l6.035-7.118 4.818 7.118h6.191-.008zM7.739 3.818L18.81 20.182h-2.447L5.29 3.818h2.447z"></path></svg>
+  <svg><path id="home" d="M21.591 7.146L12.52 1.157Z"></path></svg>
+  <button data-testid="tweetButtonInline"><div><span><span>Post</span></span></div></button>
+  <button data-testid="tweetButton"><div><span class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3"><span>Post</span></span></div></button>
+  <a data-testid="SideNav_NewTweet_Button"><div><span class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3">Post</span></div></a>
+  <p id="legacy-copy" class="jf-element jf-truncate-end">View post activity</p>
+  <div data-testid="HoverLabel"><span>Post</span></div>
+  <div data-testid="pillLabel"><span>Alice</span> posted</div>
+  <div data-testid="empty_state_body_text">X suspends accounts. Their <b>posts</b> are hidden.</div>
+  <article><div data-testid="tweetText"><span class="css-1jxf684 r-bcqeeo r-1ttztb7 r-qvutc0 r-poiln3">My posts</span></div></article>
+</main>
+
+<template id="modern">
+  <nav>
+    <a aria-label="X" href="/home"><svg data-icon="icon-logo-x"><path id="logo" d="m21.62 21.5-7.47-10.9z"></path></svg></a>
+    <a aria-label="Home" href="/home"><svg data-icon="icon-home"><path id="home" d="M1 1h2"></path></svg></a>
+    <a id="compose" href="/compose/post" aria-label="Post"><svg data-icon="compose"></svg><span>Post</span></a>
+  </nav>
+  <form><textarea placeholder="Post your reply"></textarea><button id="inline"><span>Post</span></button></form>
+  <div role="dialog"><button id="modal" aria-label="Post"><span>Post</span></button></div>
+  <a role="tab"><svg></svg><span>Posts</span></a>
+  <div role="menu"><button role="menuitem"><span>Report post</span></button></div>
+  <div role="tooltip">Post</div>
+  <div role="tablist"><button role="tab" aria-label="Post">Post</button></div>
+  <article><p>Posts</p><a href="/someone/status/123">Post</a><svg data-icon="icon-home"><path d="M1 1h2"></path></svg></article>
+  <div contenteditable="true" role="textbox"><p>Posts</p></div>
+</template>
+
+<script src="../content.js"></script>
+<script>
+  let legacyClicks = 0;
+  document.querySelector('[data-testid="tweetButtonInline"] span span').addEventListener('click', () => legacyClicks++);
+  window.addEventListener('load', async () => {
+    const find = selector => document.querySelector(selector);
+    const settle = () => new Promise(resolve => setTimeout(resolve, 350));
+    const path = selector => find(selector).getAttribute('d');
+    const isBlue = selector => getComputedStyle(find(selector)).backgroundColor === 'rgb(29, 161, 242)';
+    const isWhite = selector => getComputedStyle(find(selector)).color === 'rgb(255, 255, 255)';
+    const checks = [];
+    const check = (name, passed) => checks.push({ name, passed });
+    const birdRestored = () => path('#logo').startsWith('M24 4.557') &&
+      getComputedStyle(find('#logo')).fill === 'rgb(29, 161, 242)';
+    const faviconRestored = () => find('#favicon').href === 'https://abs.twimg.com/favicons/twitter.ico';
+
+    try {
+      await settle();
+      check('Legacy logo and shortcut icon', birdRestored() && faviconRestored());
+      check('Legacy home icon', path('#home').startsWith('M12 9c'));
+      check('Title suffix preserves X in the account name', document.title === 'My X profile / Twitter');
+      for (const id of ['tweetButtonInline', 'tweetButton']) {
+        const selector = `button[data-testid="${id}"]`;
+        check('Legacy ' + id, find(selector).textContent === 'Tweet' && isBlue(selector) && isWhite(selector + ' span'));
+      }
+      const sidebar = '[data-testid="SideNav_NewTweet_Button"]';
+      const label = find(sidebar + ' span');
+      check('Legacy sidebar', isBlue(sidebar) && label.textContent === 'Tweet');
+      check('Legacy terminology', find('#legacy-copy').textContent === 'View tweet activity');
+      check('Legacy hover label', find('[data-testid="HoverLabel"] span')?.textContent === 'Tweet');
+      check('Legacy pill label', find('[data-testid="pillLabel"]').textContent === 'Alice tweeted' &&
+        find('[data-testid="pillLabel"] span')?.textContent === 'Alice');
+      check('Legacy empty state', find('[data-testid="empty_state_body_text"]').textContent ===
+        'Twitter suspends accounts. Their tweets are hidden.');
+      check('Legacy post body', find('[data-testid="tweetText"]').textContent === 'My posts');
+      find('[data-testid="tweetButtonInline"] span span').click();
+      check('Existing label click handler', legacyClicks === 1);
+
+      find('#fixture').replaceChildren(find('#modern').content.cloneNode(true));
+      find('#favicon').outerHTML = '<link id="favicon" rel="icon" href="data:,">';
+      document.title = 'Home / X';
+      await settle();
+      check('New logo and icon link', birdRestored() && faviconRestored());
+      check('New navigation title', document.title === 'Home / Twitter');
+      check('New inactive home icon', path('#home').startsWith('M12 9c'));
+      for (const id of ['compose', 'inline', 'modal']) {
+        const selector = '#' + id;
+        check('New ' + id, find(selector).textContent === 'Tweet' && isBlue(selector) && isWhite(selector + ' span'));
+      }
+      check('Accessible compose label and nested icon', find('#compose').getAttribute('aria-label') === 'Tweet' &&
+        find('#compose svg[data-icon="compose"]') !== null);
+      check('Profile tab label and icon', find('[role=tab] span')?.textContent === 'Tweets' && find('[role=tab] svg') !== null);
+      check('Menu item', find('[role=menuitem]').textContent === 'Report tweet');
+      check('Compose tooltip', find('[role=tooltip]').textContent === 'Tweet');
+      check('Tab excluded from compose styling', !isBlue('[role=tablist] button'));
+      check('Reply placeholder', find('textarea').placeholder === 'Tweet your reply');
+      check('Post body and draft', find('article p').textContent === 'Posts' && find('article a').textContent === 'Post' &&
+        find('[contenteditable] p').textContent === 'Posts');
+      check('Unrelated icon', path('article path') === 'M1 1h2');
+
+      find('#home').parentElement.setAttribute('data-icon', 'icon-home-fill');
+      find('#logo').setAttribute('d', 'M2 2h3');
+      find('#favicon').href = 'data:,';
+      find('#modal').outerHTML = '<button id="modal" aria-label="Post"><span>Post</span></button>';
+      await settle();
+      check('Active home after client navigation', path('#home').startsWith('M12 1.696'));
+      check('Logo and favicon after a rerender', birdRestored() && faviconRestored());
+      check('Remounted button', find('#modal').textContent === 'Tweet' && isBlue('#modal'));
+      find('#home').parentElement.setAttribute('data-icon', 'icon-home');
+      find('#inline span').firstChild.data = 'Cancel';
+      await settle();
+      check('Inactive Home after leaving the feed', path('#home').startsWith('M12 9c'));
+      check('Reused non-compose button loses blue styling', !isBlue('#inline'));
+    } catch (error) {
+      check(error.stack || String(error), false);
+    }
+    const results = find('#results');
+    results.dataset.status = checks.every(result => result.passed) ? 'passed' : 'failed';
+    results.textContent = checks.map(result => (result.passed ? 'PASS ' : 'FAIL ') + result.name).join('\n');
+  });
+</script>

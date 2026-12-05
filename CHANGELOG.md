@@ -1,5 +1,12 @@
 # FREEBIRD CHANGELOG
 
+## V1.32
+
+- Restore the Twitter bird, favicon, and Home icon on the redesigned X frontend while retaining support for the previous layout.
+- Recognize compose controls, tabs, and menu labels without relying on X's generated CSS classes.
+- Preserve the author's wording - the word post doesnt accidentally get replaced by tweet.
+- Credit to Viktor R. for helping test/debug on the redesigned version of Twitter. 
+
 ## V1.29 Notes:
 
 - Tweet text/icon button color restored to twitter blue from white 
