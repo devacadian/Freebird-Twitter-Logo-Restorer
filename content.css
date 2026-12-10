@@ -1,15 +1,36 @@
-[data-freebird-compose] {
+a[aria-label="X"][href="/home"] > svg {
+  background: url("chrome-extension://__MSG_@@extension_id__/twitter.svg") center / contain no-repeat;
+}
+
+/* X draws the animated logo with clipped layers inside this SVG. */
+a[aria-label="X"][href="/home"] > svg > * {
+  display: none !important;
+}
+
+/* These stable controls can be colored as soon as the browser paints them. */
+[data-freebird-compose],
+[data-testid="SideNav_NewTweet_Button"],
+[data-testid="tweetButtonInline"],
+[data-testid="tweetButton"],
+:is(nav a, header a, aside a, [role="navigation"] a, [role="banner"] a,
+    a[role="button"], a[aria-label="Post"], a[aria-label="Tweet"]
+):is([href="/compose/post"], [href="/compose/post/"], [href="/compose/tweet"], [href="/compose/tweet/"]
+):not([role="tab"], [role^="menuitem"], :where(
+  article, [role="article"], blockquote, [data-testid="tweet"], [data-testid="tweetText"],
+  [data-testid="card.wrapper"], [data-testid="messageEntry"], [data-testid="UserDescription"],
+  [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="menu"], [role="tablist"], [role="listbox"]
+) *) {
   background-color: #1da1f2 !important;
   color: #fff !important;
   fill: currentColor;
-}
 
-[data-freebird-compose] :is(div, span, svg) {
-  color: #fff !important;
-}
+  & :is(div, span, svg) {
+    color: #fff !important;
+  }
 
-[data-freebird-compose][data-testid="SideNav_NewTweet_Button"] svg:not([fill="none"]),
-[data-freebird-compose] svg[fill]:not([fill="none"]),
-[data-freebird-compose] svg [fill]:not([fill="none"]) {
-  fill: currentColor !important;
+  &[data-testid="SideNav_NewTweet_Button"] svg:not([fill="none"]),
+  & svg[fill]:not([fill="none"]),
+  & svg [fill]:not([fill="none"]) {
+    fill: currentColor !important;
+  }
 }

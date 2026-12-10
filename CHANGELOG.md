@@ -1,5 +1,19 @@
 # FREEBIRD CHANGELOG
 
+## V1.33
+
+- Multiple fixes for the new twitter front end are described below:
+- Restore the blue bird on the X sidebar that uses an animated, multi-layer logo.
+- Restore “Tweets” and “Retweets” in the profile tabs, dropdown menu, post count, and empty Retweets message.
+- Use Twitter wording in Explore topic counts, notification settings, the Unsent tweets tab, and the save-draft dialog.
+- Use “Tweet” in the Community composer title and “Your tweets” in its sharing description.
+- Restore Twitter wording in the Bookmarks and Likes empty-state headings and descriptions.
+- Restore “tweeted” in the activity label and “Show 62 tweets” with the feed’s current count.
+- Restore the Twitter name in Settings search results, breadcrumbs, and descriptions, including the Grok translation dialog.
+- Restore “tweets” in the privacy, location, and sensitive-media settings, including descriptions with “Learn more” links.
+- Apply Settings wording and Tweet button styling before paint when X inserts or updates those controls.
+- Use “tweets” for news-card counts across the site and preserve the publisher’s headline.
+
 ## V1.32
 
 - Restore the Twitter bird, favicon, and Home icon on the redesigned X frontend while retaining support for the previous layout.

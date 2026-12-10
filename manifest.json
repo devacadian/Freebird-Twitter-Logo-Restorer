@@ -1,16 +1,23 @@
 {
   "manifest_version": 3,
   "name": "Freebird - X (Twitter) Logo Replacer",
-  "version": "1.32",
+  "version": "1.33",
   "description": "Restores the twitter logo/favicon to X (twitter) & brings back the original Twitter experience.",
   "content_scripts": [
     {
       "matches": ["https://x.com/*", "https://twitter.com/*"],
       "css": ["content.css"],
+      "run_at": "document_start",
       "js": ["content.js"]
     }
   ],
   "icons": {
     "128": "icon.png"
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["twitter.svg"],
+      "matches": ["https://x.com/*", "https://twitter.com/*"]
+    }
+  ]
 }
