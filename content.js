@@ -66,6 +66,8 @@ const EMPTY_STATE_MESSAGES = new Map([
 ]);
 
 const UI_LABELS = [
+  ['div.x-middot-group.text-subtext2.text-secondary > span', 'Only on X · Trending', 'Only on Twitter · Trending'],
+  ['h2.text-headline2.text-primary.max-w-full.truncate.font-bold:has(> span:only-child)', 'Post', 'Tweet'],
   ['span.ms-1.min-w-0.truncate', 'posted', 'tweeted'],
   [SELECTORS.singleTabLabel, 'Unsent posts', 'Unsent tweets'],
   [
@@ -277,7 +279,9 @@ function restoreComposeControls(roots) {
   }
   controls.forEach(control => {
     const isCompose = isComposeControl(control);
-    control.toggleAttribute('data-freebird-compose', isCompose);
+    const isReply = control.matches('button[data-slot="xds-button"].bg-btn-primary') &&
+      control.textContent.trim() === 'Reply' && !control.closest(AUTHORED_TEXT);
+    control.toggleAttribute('data-freebird-compose', isCompose || isReply);
     if (!isCompose) {
       return;
     }

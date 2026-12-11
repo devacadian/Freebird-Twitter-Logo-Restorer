@@ -1,5 +1,10 @@
 # FREEBIRD CHANGELOG
 
+## V1.34
+
+- Give the primary Reply button the same Twitter blue as the Tweet button.
+- Show “Only on Twitter · Trending” on the Trending label.
+
 ## V1.33
 
 - Multiple fixes for the new twitter front end are described below:
@@ -13,6 +18,7 @@
 - Restore “tweets” in the privacy, location, and sensitive-media settings, including descriptions with “Learn more” links.
 - Apply Settings wording and Tweet button styling before paint when X inserts or updates those controls.
 - Use “tweets” for news-card counts across the site and preserve the publisher’s headline.
+- Restore “Tweet” in the post heading.
 
 ## V1.32
 
